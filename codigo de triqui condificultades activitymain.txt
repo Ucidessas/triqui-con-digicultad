@@ -1,0 +1,82 @@
+activity_main.xml
+//////////////////////////////////////////////////
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- TITULO -->
+    <TextView
+        android:text="TRaIQUI "
+        android:textSize="24sp"
+        android:layout_margin="10dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+    <TextView
+    android:text="Hecho por JaimePadilla "
+    android:textSize="14sp"
+    android:layout_margin="8dp"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"/>
+
+    <!-- BOTONES DE DIFICULTAD -->
+    <LinearLayout
+        android:orientation="horizontal"
+        android:layout_margin="10dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+
+        <Button
+            android:id="@+id/facil"
+            android:text="Fácil"
+            android:layout_margin="5dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <Button
+            android:id="@+id/media"
+            android:text="Media"
+            android:layout_margin="5dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <Button
+            android:id="@+id/dificil"
+            android:text="Difícil"
+            android:layout_margin="5dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+    </LinearLayout>
+
+    <!-- TABLERO -->
+    <GridLayout
+        android:layout_width="300dp"
+        android:layout_height="300dp"
+        android:columnCount="3"
+        android:rowCount="3">
+
+        <Button android:id="@+id/b0" android:layout_width="100dp" android:layout_height="100dp" android:textSize="24sp"/>
+        <Button android:id="@+id/b1" android:layout_width="100dp" android:layout_height="100dp" android:textSize="24sp"/>
+        <Button android:id="@+id/b2" android:layout_width="100dp" android:layout_height="100dp" android:textSize="24sp"/>
+        <Button android:id="@+id/b3" android:layout_width="100dp" android:layout_height="100dp" android:textSize="24sp"/>
+        <Button android:id="@+id/b4" android:layout_width="100dp" android:layout_height="100dp" android:textSize="24sp"/>
+        <Button android:id="@+id/b5" android:layout_width="100dp" android:layout_height="100dp" android:textSize="24sp"/>
+        <Button android:id="@+id/b6" android:layout_width="100dp" android:layout_height="100dp" android:textSize="24sp"/>
+        <Button android:id="@+id/b7" android:layout_width="100dp" android:layout_height="100dp" android:textSize="24sp"/>
+        <Button android:id="@+id/b8" android:layout_width="100dp" android:layout_height="100dp" android:textSize="24sp"/>
+
+    </GridLayout>
+
+    <!-- BOTON REINICIAR -->
+    <Button
+        android:id="@+id/restart"
+        android:text="Reiniciar"
+        android:layout_marginTop="20dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+</LinearLayout>

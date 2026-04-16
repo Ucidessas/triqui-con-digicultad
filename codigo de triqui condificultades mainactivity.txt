@@ -1,0 +1,253 @@
+main activity.kt
+//////////////////////////////////////////////////////////////
+
+package com.example.tiqui1
+
+
+import android.os.Bundle
+import android.widget.Button
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
+
+class MainActivity : AppCompatActivity() {
+
+    private val tablero = Array(9) { "" }
+    private lateinit var botones: List<Button>
+
+    var dificultad = 1 // 1 facil, 2 media, 3 dificil
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        botones = listOf(
+            findViewById(R.id.b0),
+            findViewById(R.id.b1),
+            findViewById(R.id.b2),
+            findViewById(R.id.b3),
+            findViewById(R.id.b4),
+            findViewById(R.id.b5),
+            findViewById(R.id.b6),
+            findViewById(R.id.b7),
+            findViewById(R.id.b8)
+        )
+
+        for (i in botones.indices) {
+            botones[i].setOnClickListener {
+                jugar(i)
+            }
+        }
+
+        // BOTONES DE DIFICULTAD
+        val facilBtn = findViewById<Button>(R.id.facil)
+        val mediaBtn = findViewById<Button>(R.id.media)
+        val dificilBtn = findViewById<Button>(R.id.dificil)
+
+// INICIO: fácil activo
+        actualizarColoresDificultad(facilBtn)
+
+        facilBtn.setOnClickListener {
+            dificultad = 1
+            actualizarColoresDificultad(facilBtn)
+        }
+
+        mediaBtn.setOnClickListener {
+            dificultad = 2
+            actualizarColoresDificultad(mediaBtn)
+        }
+
+        dificilBtn.setOnClickListener {
+            dificultad = 3
+            actualizarColoresDificultad(dificilBtn)
+        }
+
+        findViewById<Button>(R.id.restart).setOnClickListener {
+            reiniciarJuego()
+        }
+    }
+
+    fun jugar(pos: Int) {
+        if (tablero[pos] == "") {
+            tablero[pos] = "X"
+            botones[pos].text = "X"
+
+            if (!verificarGanador("X")) {
+                jugadaComputadora()
+            }
+        }
+    }
+
+    fun jugadaComputadora() {
+        when (dificultad) {
+            1 -> jugadaFacil()
+            2 -> jugadaMedia()
+            3 -> jugadaDificil()
+        }
+    }
+
+    fun jugadaFacil() {
+        for (i in tablero.indices) {
+            if (tablero[i] == "") {
+                tablero[i] = "O"
+                botones[i].text = "O"
+                verificarGanador("O")
+                break
+            }
+        }
+    }
+
+    fun jugadaMedia() {
+
+        for (i in tablero.indices) {
+            if (tablero[i] == "") {
+                tablero[i] = "O"
+                if (verificarGanadorSimulado("O")) {
+                    botones[i].text = "O"
+                    verificarGanador("O")
+                    return
+                }
+                tablero[i] = ""
+            }
+        }
+
+        for (i in tablero.indices) {
+            if (tablero[i] == "") {
+                tablero[i] = "X"
+                if (verificarGanadorSimulado("X")) {
+                    tablero[i] = "O"
+                    botones[i].text = "O"
+                    verificarGanador("O")
+                    return
+                }
+                tablero[i] = ""
+            }
+        }
+
+        jugadaFacil()
+    }
+
+    fun jugadaDificil() {
+
+        for (i in tablero.indices) {
+            if (tablero[i] == "") {
+                tablero[i] = "O"
+                if (verificarGanadorSimulado("O")) {
+                    botones[i].text = "O"
+                    verificarGanador("O")
+                    return
+                }
+                tablero[i] = ""
+            }
+        }
+
+        for (i in tablero.indices) {
+            if (tablero[i] == "") {
+                tablero[i] = "X"
+                if (verificarGanadorSimulado("X")) {
+                    tablero[i] = "O"
+                    botones[i].text = "O"
+                    verificarGanador("O")
+                    return
+                }
+                tablero[i] = ""
+            }
+        }
+
+        if (tablero[4] == "") {
+            tablero[4] = "O"
+            botones[4].text = "O"
+            return
+        }
+
+        val esquinas = listOf(0, 2, 6, 8)
+        for (i in esquinas) {
+            if (tablero[i] == "") {
+                tablero[i] = "O"
+                botones[i].text = "O"
+                return
+            }
+        }
+
+        jugadaFacil()
+    }
+
+    fun verificarGanador(jugador: String): Boolean {
+
+        val combinaciones = arrayOf(
+            intArrayOf(0,1,2),
+            intArrayOf(3,4,5),
+            intArrayOf(6,7,8),
+            intArrayOf(0,3,6),
+            intArrayOf(1,4,7),
+            intArrayOf(2,5,8),
+            intArrayOf(0,4,8),
+            intArrayOf(2,4,6)
+        )
+
+        for (combo in combinaciones) {
+            if (tablero[combo[0]] == jugador &&
+                tablero[combo[1]] == jugador &&
+                tablero[combo[2]] == jugador) {
+
+                desactivarBotones()
+                return true
+            }
+        }
+        return false
+    }
+
+    fun verificarGanadorSimulado(jugador: String): Boolean {
+
+        val combinaciones = arrayOf(
+            intArrayOf(0,1,2),
+            intArrayOf(3,4,5),
+            intArrayOf(6,7,8),
+            intArrayOf(0,3,6),
+            intArrayOf(1,4,7),
+            intArrayOf(2,5,8),
+            intArrayOf(0,4,8),
+            intArrayOf(2,4,6)
+        )
+
+        for (combo in combinaciones) {
+            if (tablero[combo[0]] == jugador &&
+                tablero[combo[1]] == jugador &&
+                tablero[combo[2]] == jugador) {
+                return true
+            }
+        }
+        return false
+    }
+
+    fun desactivarBotones() {
+        for (btn in botones) {
+            btn.isEnabled = false
+        }
+    }
+
+    fun reiniciarJuego() {
+        for (i in tablero.indices) {
+            tablero[i] = ""
+            botones[i].text = ""
+            botones[i].isEnabled = true
+        }
+    }
+
+    fun actualizarColoresDificultad(botonSeleccionado: Button) {
+
+        val facilBtn = findViewById<Button>(R.id.facil)
+        val mediaBtn = findViewById<Button>(R.id.media)
+        val dificilBtn = findViewById<Button>(R.id.dificil)
+
+        val colorNormal = ContextCompat.getColor(this, android.R.color.darker_gray)
+        val colorActivo = ContextCompat.getColor(this, android.R.color.holo_green_light)
+
+        // Resetear todos
+        facilBtn.setBackgroundColor(colorNormal)
+        mediaBtn.setBackgroundColor(colorNormal)
+        dificilBtn.setBackgroundColor(colorNormal)
+
+        // Activar seleccionado
+        botonSeleccionado.setBackgroundColor(colorActivo)
+    }
+}
